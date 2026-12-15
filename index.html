@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WW4JRN7');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA na Manutenção · Fábrica Explicada</title>
+<meta name="description" content="8 habilidades de inteligência artificial pra manutenção industrial: OS falada, relatório de falha, manual em português, identificar peça e mais. Guia + aula. R$ 49,90.">
+<meta property="og:title" content="IA na Manutenção · Fábrica Explicada">
+<meta property="og:description" content="A ordem de serviço, o relatório de falha e o manual em inglês, resolvidos no celular. R$ 49,90.">
+<meta property="og:image" content="img/cel-os.jpg">
+<link rel="icon" href="icone.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tinta:#1c1f22; --amarelo:#ffd21f; --amarelo-claro:#fff6cc;
+  --ceu:#8fd3f7; --ceu-claro:#ddf4ff; --verde:#7fb060; --verde-claro:#e9f5df;
+  --verde-escuro:#2f9e5a; --azul:#2f6fb0; --vermelho:#e5484d;
+  --cinza-1:#3a4247; --cinza-2:#5a6369; --cinza-3:#6b7479; --linha:#e5e9ec; --borda-leve:#c9d1d6;
+  --mascara: radial-gradient(closest-side,#000 62%,transparent 100%);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--tinta);font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-weight:500}
+a{color:var(--tinta)}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.estreito{max-width:760px;margin:0 auto;padding:0 32px}
+h1,h2,h3{margin:0;font-weight:700}
+h2{font-size:48px;line-height:1.08;letter-spacing:-.75px}
+p{margin:0}
+.texto p{font-size:20px;line-height:1.6;color:var(--cinza-1)}
+.texto p+p{margin-top:18px}
+.texto strong{color:var(--tinta);font-weight:600}
+.hl{background:var(--amarelo);border:4px solid var(--tinta);border-radius:18px;padding:0 14px;display:inline-block;transform:rotate(-1.5deg)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px;border:3px solid var(--tinta);border-radius:999px;padding:7px 16px;background:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--tinta);color:#fff;text-decoration:none;padding:20px 38px;border-radius:999px;font-weight:600;font-size:21px;box-shadow:0 6px 0 var(--amarelo);transition:transform .12s,box-shadow .12s;text-align:center;min-height:56px}
+.btn:hover{color:#fff;transform:translateY(2px);box-shadow:0 4px 0 var(--amarelo)}
+.btn-amarelo{background:var(--amarelo);color:var(--tinta);border:4px solid var(--tinta);box-shadow:0 6px 0 var(--tinta)}
+.btn-amarelo:hover{color:var(--tinta);box-shadow:0 4px 0 var(--tinta)}
+.micro{font-size:15px;color:var(--cinza-2);font-weight:500}
+.cartao{border:4px solid var(--tinta);border-radius:32px;background:#fff;overflow:hidden}
+section{scroll-margin-top:20px}
+
+/* topo */
+.topo{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 32px;max-width:1120px;margin:0 auto}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:21px;text-decoration:none}
+.topo .chip{background:var(--amarelo);text-decoration:none}
+
+/* hero */
+.hero{text-align:center;padding:36px 32px 0;display:flex;flex-direction:column;align-items:center;gap:24px}
+.hero .pre{background:var(--ceu-claro)}
+.hero h1{font-size:68px;line-height:1.05;letter-spacing:-1.5px;max-width:980px}
+.hero .sub{font-size:22px;line-height:1.5;color:var(--cinza-1);max-width:720px}
+.hero .sub b{color:var(--tinta);font-weight:600}
+.hero .acoes{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:6px}
+
+/* palco */
+.palco{position:relative;height:520px;background:var(--ceu-claro);border:4px solid var(--tinta);border-radius:40px;overflow:hidden;margin-top:56px}
+.palco svg.morros{position:absolute;inset:0;width:100%;height:100%}
+.palco .cena{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);height:420px;width:auto}
+.tag{position:absolute;border:3px solid var(--tinta);border-radius:14px;padding:9px 16px;font-weight:700;font-size:19px;box-shadow:0 5px 0 var(--tinta);white-space:nowrap}
+.t1{top:52px;left:6%;background:var(--amarelo);transform:rotate(-5deg)}
+.t2{top:150px;left:3%;background:#fff;transform:rotate(3deg)}
+.t3{top:64px;right:5%;background:var(--azul);color:#fff;transform:rotate(4deg)}
+.t4{top:170px;right:3%;background:var(--vermelho);color:#fff;transform:rotate(-4deg)}
+
+/* planilha mockup */
+.planilha{border:4px solid var(--tinta);border-radius:24px;background:#fff;box-shadow:10px 10px 0 var(--tinta);overflow:hidden}
+.planilha .barra{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--tinta);color:#fff;padding:12px 20px;font-weight:600;font-size:15px}
+.planilha .barra span:last-child{background:var(--amarelo);color:var(--tinta);border-radius:999px;padding:3px 12px;font-size:13px}
+.planilha table{width:100%;border-collapse:collapse;font-size:15px}
+.planilha th{text-align:left;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:var(--cinza-2);padding:12px 14px;border-bottom:3px solid var(--tinta);background:var(--amarelo-claro)}
+.planilha td{padding:12px 14px;border-bottom:2px solid var(--linha);vertical-align:middle}
+.planilha .borrado td{filter:blur(4px);user-select:none}
+.cls{display:inline-flex;width:32px;height:32px;border:3px solid var(--tinta);border-radius:50%;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.cA{background:var(--vermelho);color:#fff}.cB{background:var(--amarelo)}.cC{background:var(--verde-claro)}
+.tp{display:inline-block;border:2px solid var(--tinta);border-radius:999px;padding:3px 10px;font-weight:600;font-size:13px;white-space:nowrap}
+.tp-pred{background:var(--ceu)}.tp-prev{background:var(--amarelo)}.tp-corr{background:var(--verde-claro)}
+.legenda-mock{margin-top:16px;text-align:center}
+
+/* números */
+.numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.num{border:4px solid var(--tinta);border-radius:28px;padding:26px 24px;display:flex;flex-direction:column;gap:8px}
+.num strong{font-size:54px;line-height:1;letter-spacing:-1px}
+.num span{font-weight:600;font-size:17px;line-height:1.35}
+.num small{font-size:13px;color:var(--cinza-1);font-weight:500;line-height:1.4}
+.n1{background:var(--amarelo)}.n2{background:var(--ceu)}.n3{background:var(--verde)}
+
+/* passos */
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.passo{padding:26px 24px;display:flex;flex-direction:column;gap:14px}
+.bola{flex:none;width:52px;height:52px;border-radius:50%;background:var(--amarelo);border:4px solid var(--tinta);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px}
+.passo h3{font-size:23px;line-height:1.25}
+.passo p{font-size:16px;line-height:1.5;color:var(--cinza-2)}
+.saidas{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.saida{border:4px solid var(--tinta);border-radius:24px;padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+.saida b{font-size:19px}
+.saida span{font-size:15px;line-height:1.45;color:var(--cinza-1)}
+.s1{background:var(--ceu-claro)}.s2{background:var(--amarelo-claro)}.s3{background:var(--verde-claro)}
+
+/* bullets */
+.bullets{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.bullets li{display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:start;padding:18px 0;border-bottom:2px solid var(--linha);font-size:19px;line-height:1.5}
+.bullets li:last-child{border-bottom:0}
+.check{width:30px;height:30px;border:3px solid var(--tinta);border-radius:8px;background:var(--verde);display:flex;align-items:center;justify-content:center;margin-top:1px}
+.aba{font-size:13px;font-weight:600;color:var(--cinza-2);border:2px solid var(--borda-leve);border-radius:999px;padding:3px 10px;white-space:nowrap;margin-top:3px}
+
+/* bônus */
+.bonus{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.bonus .cartao{display:flex;flex-direction:column}
+.bonus .topo-b{position:relative;height:200px;border-bottom:4px solid var(--tinta);display:flex;align-items:center;justify-content:center;gap:6px;padding:16px}
+.bonus .topo-b img{height:150px;width:auto}
+.bonus .corpo{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px}
+.bonus .corpo b{font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--cinza-2)}
+.bonus h3{font-size:23px;line-height:1.25}
+.bonus p{font-size:16px;line-height:1.55;color:var(--cinza-1)}
+.folha{width:150px;height:170px;background:#fff;border:4px solid var(--tinta);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;transform:rotate(-4deg);box-shadow:7px 7px 0 var(--tinta)}
+.folha i{display:block;height:7px;background:var(--borda-leve);border-radius:4px}
+.folha i.t{height:10px;width:70%;background:var(--tinta)}
+.folha i.g{height:34px;background:var(--amarelo);border:2px solid var(--tinta);border-radius:6px}
+
+/* porquê do preço */
+.porque{background:var(--amarelo);border:4px solid var(--tinta);border-radius:36px;padding:44px 48px;box-shadow:0 8px 0 var(--tinta)}
+.porque h2{font-size:40px}
+.porque .texto p{color:var(--tinta)}
+
+/* pra quem */
+.pra{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pra .cartao{padding:26px 28px}
+.pra h3{font-size:22px;margin-bottom:14px}
+.pra ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.pra li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:17px;line-height:1.45}
+.pra .nao{background:#fff}.pra .sim{background:var(--verde-claro)}
+.ico{width:26px;height:26px;border:3px solid var(--tinta);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.ico-n{background:var(--vermelho)}.ico-s{background:var(--verde)}
+
+/* prova */
+.prova{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+
+/* oferta */
+.oferta{display:grid;grid-template-columns:1fr 1.05fr;border:4px solid var(--tinta);border-radius:40px;overflow:hidden;box-shadow:0 10px 0 var(--tinta);background:#fff}
+.oferta .vis{background:var(--ceu-claro);border-right:4px solid var(--tinta);position:relative;display:flex;align-items:center;justify-content:center;padding:36px;min-height:420px}
+.oferta .vis img{width:100%;max-width:420px;height:auto;position:relative}
+.oferta .vis svg{position:absolute;inset:0;width:100%;height:100%}
+.oferta .info{padding:40px 40px 36px;display:flex;flex-direction:column;gap:18px}
+.oferta h2{font-size:34px}
+.pilha{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.pilha li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:17px;line-height:1.4}
+.preco{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.preco strong{font-size:72px;line-height:1;letter-spacing:-2px}
+.preco span{font-weight:600;font-size:17px;color:var(--cinza-2)}
+.garantia{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:start;background:var(--verde-claro);border:3px solid var(--tinta);border-radius:20px;padding:16px 18px;font-size:15px;line-height:1.5}
+.selo{width:54px;height:54px;border-radius:50%;background:var(--verde);border:3px solid var(--tinta);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;line-height:1.05;text-align:center}
+
+/* faq */
+.faq{display:flex;flex-direction:column;gap:14px}
+.faq details{border:4px solid var(--tinta);border-radius:22px;background:#fff;overflow:hidden}
+.faq details[open]{background:var(--amarelo-claro)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 24px;font-weight:600;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:34px;height:34px;border:3px solid var(--tinta);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;background:#fff}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 24px 22px;font-size:16px;line-height:1.6;color:var(--cinza-1)}
+
+/* ps */
+.ps p{font-size:20px;line-height:1.6}
+.ps p+p{margin-top:16px}
+
+/* bora */
+.bora{background:var(--amarelo);border-top:4px solid var(--tinta);position:relative;padding:90px 32px 170px;text-align:center;overflow:hidden;margin-top:110px}
+.bora h2{font-size:80px;letter-spacing:-1.5px}
+.bora p{font-size:20px;margin:18px auto 30px;max-width:560px;color:var(--tinta)}
+.bora svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px}
+.rodape{background:var(--tinta);color:#c9d1d6;padding:36px 32px 120px;font-size:13px;line-height:1.6}
+.rodape .wrap{display:flex;flex-direction:column;gap:12px;padding:0}
+.rodape .logo{color:#fff}
+.rodape a{color:#fff}
+
+.sec{padding-top:110px}
+.sec-t{display:flex;flex-direction:column;gap:14px;margin-bottom:34px}
+.sec-t .texto{max-width:760px}
+
+/* barra fixa no celular */
+.fixa{display:none}
+
+@media (max-width:860px){
+  .wrap,.estreito{padding:0 18px}
+  .topo{padding:14px 18px}
+  .logo{font-size:17px}
+  .logo svg{width:34px;height:34px}
+  .logo{white-space:nowrap}
+  .topo .chip{font-size:13px;padding:6px 12px;white-space:nowrap}
+  .topo .chip .longo{display:none}
+  .hero{padding:22px 18px 0;gap:18px}
+  .hero h1{font-size:38px;letter-spacing:-.6px}
+  .hl{border-width:3px;border-radius:12px;padding:0 8px}
+  .hero .sub{font-size:18px}
+  .btn{font-size:18px;padding:18px 24px;width:100%}
+  .palco{height:330px;border-radius:28px;margin-top:34px}
+  .palco .cena{height:250px;bottom:18px}
+  .tag{font-size:13px;padding:6px 10px;border-width:3px;box-shadow:0 3px 0 var(--tinta)}
+  .t1{top:16px;left:4%}.t2{top:66px;left:2%}.t3{top:18px;right:3%}.t4{top:70px;right:2%}
+  h2{font-size:32px;letter-spacing:-.4px}
+  .texto p{font-size:18px}
+  .sec{padding-top:72px}
+  .planilha{box-shadow:6px 6px 0 var(--tinta);border-radius:18px}
+  .planilha .tabela{overflow-x:auto}
+  .planilha table{min-width:620px;font-size:14px}
+  .numeros,.passos,.saidas,.bonus,.pra,.prova{grid-template-columns:1fr;gap:14px}
+  .num strong{font-size:44px}
+  .bullets li{grid-template-columns:30px 1fr;font-size:17px}
+  .bullets .aba{grid-column:2;justify-self:start;margin-top:-4px}
+  .porque{padding:28px 22px;border-radius:26px}
+  .porque h2{font-size:28px}
+  .oferta{grid-template-columns:minmax(0,1fr);border-radius:28px}
+  .garantia a{overflow-wrap:anywhere}
+  .oferta .vis{border-right:0;border-bottom:4px solid var(--tinta);min-height:240px;padding:20px}
+  .oferta .info{padding:26px 20px}
+  .oferta h2{font-size:26px}
+  .preco strong{font-size:56px}
+  .faq summary{font-size:16px;padding:16px 18px}
+  .bora{padding:64px 18px 140px;margin-top:72px}
+  .bora h2{font-size:52px}
+  .fixa{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:4px solid var(--tinta);padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:12px;align-items:center;transform:translateY(110%);transition:transform .2s}
+  .fixa.on{transform:none}
+  .fixa .p{display:flex;flex-direction:column;line-height:1.15}
+  .fixa .p strong{font-size:22px}
+  .fixa .p span{font-size:12px;color:var(--cinza-2)}
+  .fixa .btn{flex:1;font-size:16px;padding:14px 16px;min-height:50px;box-shadow:0 4px 0 var(--amarelo)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.fixa{transition:none}}
+
+.check{color:#1c1f22;font-weight:700;font-size:17px}
+.ico{font-size:13px;font-weight:700}
+.ico-n{color:#fff}
+.vitrine{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:34px;background:var(--amarelo);border:4px solid var(--tinta);border-radius:40px;padding:56px 32px 0;margin-top:56px;overflow:hidden;height:600px}
+.cel{margin:0;position:relative;width:280px;flex:none;border:10px solid var(--tinta);border-bottom:0;border-radius:42px 42px 0 0;background:#222;overflow:hidden;box-shadow:10px 0 0 rgba(28,31,34,.15)}
+.cel img{width:100%;height:auto}
+.cel figcaption{position:absolute;left:12px;right:12px;bottom:18px;background:#fff;border:3px solid var(--tinta);border-radius:14px;padding:8px 12px;font-weight:600;font-size:15px;line-height:1.3;box-shadow:0 4px 0 var(--tinta);text-align:center}
+.vitrine .c1{transform:rotate(-4deg) translateY(30px)}.vitrine .c2{height:544px}.vitrine .c3{transform:rotate(4deg) translateY(30px)}
+.habs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.hab{border:4px solid var(--tinta);border-radius:24px;padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px;background:#fff;box-shadow:0 6px 0 var(--tinta)}
+.hab:nth-child(4n+1){background:var(--amarelo-claro)}.hab:nth-child(4n+2){background:var(--ceu-claro)}.hab:nth-child(4n+3){background:var(--verde-claro)}
+.hab b{font-size:13px;font-family:ui-monospace,Menlo,monospace;color:var(--cinza-2)}
+.hab h3{font-size:20px;line-height:1.25}
+.hab p{font-size:15px;line-height:1.5;color:var(--cinza-1)}
+.caso{display:grid;grid-template-columns:320px 1fr;gap:56px;align-items:center}
+.caso .cel{width:320px;border-bottom:10px solid var(--tinta);border-radius:42px;max-height:620px}
+@media (max-width:860px){
+  .vitrine{height:400px;gap:12px;padding:30px 10px 0;border-radius:28px;margin-top:34px}
+  .cel{width:150px;border-width:6px;border-radius:26px 26px 0 0}
+  .vitrine .c2{height:360px}
+  .cel figcaption{font-size:11px;padding:5px 6px;border-width:2px;bottom:10px;left:6px;right:6px}
+  .habs{grid-template-columns:1fr 1fr;gap:12px}
+  .hab{padding:16px}.hab h3{font-size:17px}.hab p{font-size:14px}
+  .caso{grid-template-columns:1fr;gap:28px;justify-items:center}
+  .caso .cel{width:260px;max-height:520px;border-width:8px;border-radius:34px}
+}
+@media (max-width:460px){.habs{grid-template-columns:1fr}.vitrine .c1,.vitrine .c3{display:none}.vitrine .c2{width:220px}}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WW4JRN7" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="topo">
+  <a class="logo" href="#topo" aria-label="Fábrica Explicada">
+    <svg aria-hidden="true" width="40" height="40" viewBox="0 0 48 48"><rect x="33" y="6" width="7" height="14" fill="#1C1F22"/><path d="M4 44 V22 L14 14 V22 L24 14 V22 L34 14 V22 L44 14 V44 Z" fill="#FFD21F" stroke="#1C1F22" stroke-width="3.5" stroke-linejoin="round"/><rect x="10" y="30" width="7" height="7" rx="1.5" fill="#1C1F22"/><rect x="21" y="30" width="7" height="7" rx="1.5" fill="#1C1F22"/><rect x="32" y="30" width="7" height="7" rx="1.5" fill="#1C1F22"/></svg>
+    Fábrica Explicada
+  </a>
+  <a class="chip" href="#comprar">R$&nbsp;49,90<span class="longo">&nbsp;· acesso na hora</span></a>
+</header>
+
+<main id="topo">
+  <section class="hero">
+    <span class="chip pre">Pra técnico, supervisor e engenheiro de manutenção</span>
+    <h1>A ordem de serviço, o relatório de falha e o manual em inglês, <span class="hl">resolvidos no celular.</span></h1>
+    <p class="sub">8 habilidades de inteligência artificial escritas pra manutenção industrial. Você manda a foto da placa, um áudio ou o PDF do fabricante e recebe <b>o documento pronto, com a fonte de cada número</b> e o que faltou marcado pra você conferir.</p>
+    <div class="acoes">
+      <a class="btn" data-cta href="#comprar">Quero as 8 habilidades por R$&nbsp;49,90</a>
+      <span class="micro">Pagamento único · guia em PDF + aula de 14 min + 8 habilidades · 7 dias pra pedir o dinheiro de volta</span>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="vitrine" role="img" aria-label="Três telas reais do Claude respondendo casos de manutenção: código de rolamento, ordem de serviço e torque de parafuso">
+      <figure class="cel c1"><img src="img/cel-peca.jpg" alt=""><figcaption>Rolamento apagado → peça certa</figcaption></figure>
+      <figure class="cel c2"><img src="img/cel-os.jpg" alt=""><figcaption>Áudio do técnico → OS completa</figcaption></figure>
+      <figure class="cel c3"><img src="img/cel-calc.jpg" alt=""><figcaption>M16 10.9 → torque com a conta</figcaption></figure>
+    </div>
+    <p class="micro legenda-mock">Telas reais, sem retoque. Casos de manutenção testados no Claude; a versão grátis serve.</p>
+  </div>
+
+  <section class="sec">
+    <div class="estreito texto">
+      <h2 style="margin-bottom:26px">Boa parte do trabalho de manutenção é escrever sobre o trabalho de manutenção.</h2>
+      <p>A ordem de serviço que precisa sair completa pro sistema. A passagem de turno no grupo do WhatsApp. O relatório da quebra que o gerente pediu pra amanhã. O pedido de cotação com o código certo. E o manual do redutor, de 166 páginas em inglês, que alguém precisa ler pra descobrir o intervalo de troca de óleo.</p>
+      <p>A inteligência artificial faz boa parte disso em minutos. O problema é o jeito que a maioria das pessoas usa: pergunta solta, resposta genérica e, de vez em quando, <strong>um torque inventado com toda a segurança do mundo.</strong></p>
+      <p>Num relatório de marketing, um número errado passa. Num parafuso de flange, não.</p>
+      <p>Por isso este pacote não é uma lista de perguntas. São instruções completas, uma pra cada tarefa, que a IA lê sozinha antes de responder.</p>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:60px">
+    <div class="wrap">
+      <div class="sec-t">
+        <span class="chip" style="align-self:flex-start;background:var(--ceu-claro)">O que é uma habilidade</span>
+        <h2>Um manual de instruções que a IA segue toda vez.</h2>
+        <div class="texto"><p>A habilidade de ordem de serviço, por exemplo, manda separar o que foi percebido, o que foi encontrado e o que foi feito, calcular o tempo de máquina parada e <strong>proíbe inventar hora ou peça</strong>. Você instala uma vez. Depois é só mandar o áudio.</p></div>
+      </div>
+      <div class="saidas">
+        <div class="saida s1"><b>Não inventa</b><span>O que falta vira pergunta ou fica marcado como [não informado]. Nenhuma hora, peça ou disjuntor sai da cabeça da IA.</span></div>
+        <div class="saida s2"><b>Mostra de onde veio</b><span>Torque com a conta e a suposição de atrito. Plano de manutenção com a página do manual ao lado de cada linha.</span></div>
+        <div class="saida s3"><b>Sai pronto pra usar</b><span>A OS pro sistema, a mensagem pro grupo, o pedido de cotação, a instrução pra plastificar ao lado da máquina.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-t"><h2>As 8 habilidades</h2></div>
+      <div class="habs">
+        <div class="hab"><b>identificar-peca</b><h3>Peça na mão, código apagado</h3><p>Foto do rolamento, retentor, correia ou contator. Volta o código decifrado, as medidas, os equivalentes de outras marcas e o pedido de cotação.</p></div>
+        <div class="hab"><b>os-falada</b><h3>Acabou o serviço</h3><p>Fale no microfone do jeito que saiu. Volta a OS separada em sintoma, causa e serviço, com o tempo parado e a pergunta que ninguém faz no papel.</p></div>
+        <div class="hab"><b>passagem-de-turno</b><h3>Fim do turno</h3><p>Anotações soltas viram a mensagem do grupo, na ordem certa: primeiro o que pode machucar, depois o que pode parar a produção.</p></div>
+        <div class="hab"><b>relatorio-de-falha</b><h3>Quebrou e o gerente quer explicação</h3><p>Espinha de peixe, 5 porquês até a causa que dá pra mudar, plano de ação com dono e prazo, e três linhas pra reunião.</p></div>
+        <div class="hab"><b>manual-em-portugues</b><h3>Manual em inglês</h3><p>Manda o PDF. Volta o plano de manutenção em português com a página de cada informação, e o aviso do que o manual não diz.</p></div>
+        <div class="hab"><b>calculo-de-bancada</b><h3>Torque, graxa, correia</h3><p>Torque de parafuso, graxa de relubrificação, comprimento de correia, corrente de motor, capacitor, custo de vazamento de ar. Sempre com a conta.</p></div>
+        <div class="hab"><b>procedimento-de-bloqueio</b><h3>Máquina com mais de uma energia</h3><p>Rascunho do bloqueio passando pelas 9 fontes de energia, com o que não sabe marcado como [confirmar no local], pra validar com o responsável.</p></div>
+        <div class="hab"><b>instrucao-de-trabalho</b><h3>O veterano sabe, o novato não</h3><p>O técnico mais antigo conta como faz. Volta o passo a passo com o porquê de cada ponto crítico e o checklist de campo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-t">
+        <h2>Um caso de verdade: o manual de 166 páginas.</h2>
+      </div>
+      <div class="caso">
+        <figure class="cel"><img src="img/cel-manual.jpg" alt="Resposta do Claude com o plano de manutenção do redutor Siemens Flender em português, com páginas citadas"></figure>
+        <div class="texto">
+          <p>Mandamos o manual de um redutor Siemens Flender, em inglês, e pedimos o plano de manutenção.</p>
+          <p>Voltou em português, em tabela, com a página de cada linha: primeira troca de óleo com cerca de 400 horas, depois a cada 24 meses ou 10.000 horas.</p>
+          <p><strong>E a parte que mais vale:</strong> a habilidade avisou que a especificação do óleo não está no manual, está na placa do redutor, e pediu a foto dela. Avisou também quais páginas não leu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="estreito">
+      <div class="sec-t"><h2>O que chega no seu e-mail</h2></div>
+      <ul class="bullets">
+        <li><span class="check">✓</span><span><b>Guia em PDF, 21 páginas.</b> Do zero: instalar o app, ditar em vez de digitar, como pedir, como tirar a foto que a IA lê, instalar as habilidades e o que fazer quando der errado.</span><span class="aba">PDF</span></li>
+        <li><span class="check">✓</span><span><b>Aula de 14 minutos</b> com a voz do Willy, mostrando as telas reais: instalação, o texto pronto e as habilidades funcionando em casos de manutenção.</span><span class="aba">vídeo</span></li>
+        <li><span class="check">✓</span><span><b>As 8 habilidades em .zip</b>, pra instalar no Claude em 1 minuto cada.</span><span class="aba">zip</span></li>
+        <li><span class="check">✓</span><span><b>Os 8 textos prontos</b>, pra usar no ChatGPT, no Gemini ou no celular sem instalar nada: copia, cola, manda o caso.</span><span class="aba">txt</span></li>
+        <li><span class="check">✓</span><span>As 3 regras que valem pra tudo: número importante você confere, segurança não se pergunta pra IA, segredo da empresa fica na empresa.</span><span class="aba">guia</span></li>
+      </ul>
+      <div style="text-align:center;margin-top:34px">
+        <a class="btn" data-cta href="#comprar">Quero o pacote por R$&nbsp;49,90</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="porque texto">
+        <h2 style="margin-bottom:22px">Precisa pagar a IA?</h2>
+        <p>Não. A conta grátis do Claude instala as habilidades, lê foto e PDF e funciona no celular e no computador. O limite é de mensagens, e ele zera a cada algumas horas.</p>
+        <p>Se você bater nesse limite toda semana no meio do expediente, aí vale o plano pago. A aula mostra como saber.</p>
+        <p>Já usa ChatGPT ou Gemini? Também funciona, com os textos prontos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="pra">
+        <div class="cartao nao">
+          <h3>Não compre se</h3>
+          <ul>
+            <li><span class="ico ico-n">✕</span>você quer que a IA libere máquina ou assine procedimento. Ela escreve o rascunho; quem assina é o responsável.</li>
+            <li><span class="ico ico-n">✕</span>sua empresa proíbe enviar qualquer informação pra IA. Siga a política da empresa.</li>
+            <li><span class="ico ico-n">✕</span>você procura curso com certificado.</li>
+          </ul>
+        </div>
+        <div class="cartao sim">
+          <h3>É pra você se</h3>
+          <ul>
+            <li><span class="ico ico-s">✓</span>você passa horas por semana escrevendo OS, relatório e passagem de turno.</li>
+            <li><span class="ico ico-s">✓</span>já tentou usar IA e recebeu resposta genérica ou número sem fonte.</li>
+            <li><span class="ico ico-s">✓</span>quer passar o conhecimento do técnico mais antigo pro novato antes que ele se aposente.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-t">
+        <h2>Do canal que explica a fábrica por dentro</h2>
+        <div class="texto"><p>O Fábrica Explicada mostra em 3D como funciona cada equipamento industrial. As habilidades foram escritas pelo mesmo time, com os casos que mais aparecem nos comentários.</p></div>
+      </div>
+      <div class="prova">
+        <div class="num n2"><strong>851 mil</strong><span>visualizações nos 8 primeiros vídeos, em uma semana</span></div>
+        <div class="num n1"><strong>237 mil</strong><span>pessoas assistiram ao vídeo da manutenção preditiva</span></div>
+        <div class="num n3"><strong>3.162</strong><span>comentários pedindo checklist e material de apoio</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="comprar">
+    <div class="wrap">
+      <div class="oferta">
+        <div class="vis">
+          <svg aria-hidden="true" viewBox="0 0 500 500" preserveAspectRatio="none"><polygon points="0,500 0,380 140,330 290,375 420,320 500,350 500,500" fill="#9CCB7A"/><polygon points="0,500 0,440 200,410 380,450 500,425 500,500" fill="#7FB060"/></svg>
+          <img src="img/r-motor.png" alt="Motor elétrico industrial em 3D">
+        </div>
+        <div class="info">
+          <h2>IA na Manutenção</h2>
+          <ul class="pilha">
+            <li><span class="ico ico-s">✓</span>8 habilidades de IA pra manutenção industrial (.zip pra instalar)</li>
+            <li><span class="ico ico-s">✓</span>8 textos prontos pra ChatGPT, Gemini ou celular</li>
+            <li><span class="ico ico-s">✓</span>Guia em PDF de 21 páginas, do zero</li>
+            <li><span class="ico ico-s">✓</span>Aula de 14 minutos com as telas reais</li>
+          </ul>
+          <div class="preco"><strong>R$&nbsp;49,90</strong><span>pagamento único, Pix ou cartão</span></div>
+          <a class="btn" data-cta href="#comprar">Quero o IA na Manutenção</a>
+          <p class="micro">No checkout dá pra juntar o <b>Plano de Manutenção Pronto</b> (R$&nbsp;9,90) e o <b>Pacote do Supervisor</b>, com 4 habilidades pra indicadores, cotação, justificativa de compra e parada programada (R$&nbsp;19,90). É opcional.</p>
+          <div class="garantia">
+            <span class="selo">7<br>dias</span>
+            <span><b>Se não servir, o dinheiro volta.</b> Em até 7 dias, manda um e-mail pra <a href="mailto:contato@fabricaexplicada.com.br">contato@fabricaexplicada.com.br</a> com "reembolso" no assunto. A gente devolve, sem pergunta e sem formulário.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="estreito">
+      <div class="sec-t"><h2>Perguntas</h2></div>
+      <div class="faq">
+        <details><summary>Eu nunca usei IA. Consigo?</summary><p>Consegue. O guia e a aula começam em instalar o aplicativo. Se você manda áudio no WhatsApp, você usa as habilidades.</p></details>
+        <details><summary>Funciona no celular?</summary><p>Funciona. Instalar as habilidades é pelo computador, uma vez. Sem computador, use os textos prontos direto no celular.</p></details>
+        <details><summary>Funciona no ChatGPT ou no Gemini?</summary><p>Sim, com os textos prontos: copia, cola numa conversa nova e manda o caso. O arquivo .zip de instalação é do Claude.</p></details>
+        <details><summary>E os dados da empresa?</summary><p>O guia tem uma seção sobre isso. Foto de placa, manual de fabricante e relato sem nome de cliente, em geral, tudo bem. Desenho, receita, dado de cliente e número financeiro não vão pra conta pessoal. A política da sua empresa vale mais.</p></details>
+        <details><summary>A IA erra?</summary><p>Erra, e é por isso que as habilidades mandam mostrar a fonte e marcar o que faltou. Número importante você confere. Segurança quem libera é o responsável, no local.</p></details>
+        <details><summary>Como eu recebo?</summary><p>O link chega no e-mail da compra assim que o pagamento é confirmado. No Pix é na hora. Olha também o spam e a aba Promoções.</p></details>
+        <details><summary>E se eu não gostar?</summary><p>Em até 7 dias, manda um e-mail pra contato@fabricaexplicada.com.br com "reembolso" no assunto. O dinheiro volta, sem pergunta.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="estreito ps">
+      <p><b>P.S.</b> O primeiro teste leva cinco minutos: tira a foto da placa do motor mais perto de você e pede potência, corrente, rotação e os rolamentos. Daí você decide se ela entra na sua rotina.</p>
+      <div style="margin-top:30px"><a class="btn" data-cta href="#comprar">Quero as 8 habilidades por R$&nbsp;49,90</a></div>
+    </div>
+  </section>
+
+  <section class="bora">
+    <h2>Bora?</h2>
+    <p>8 habilidades, um guia, uma aula. R$&nbsp;49,90.</p>
+    <a class="btn" data-cta href="#comprar">Quero começar hoje</a>
+    <svg aria-hidden="true" viewBox="0 0 1440 150" preserveAspectRatio="none"><polygon points="0,150 0,70 200,30 420,80 640,20 860,75 1080,25 1300,70 1440,40 1440,150" fill="#7FB060"/><polygon points="0,150 0,110 300,85 620,120 940,90 1240,118 1440,95 1440,150" fill="#2F9E5A"/></svg>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <span class="logo">Fábrica Explicada</span>
+    <p>As habilidades organizam informação e escrevem rascunhos. Não substituem o manual do fabricante, as Normas Regulamentadoras, o profissional legalmente habilitado nem a avaliação no local. Claude é marca da Anthropic; ChatGPT, da OpenAI; Gemini, do Google. Este produto não é afiliado a nenhuma delas.</p>
+    <p>Este site não faz parte do Facebook, do Instagram ou da Meta, nem é endossado por eles. Contato: <a href="mailto:contato@fabricaexplicada.com.br">contato@fabricaexplicada.com.br</a> · <a href="https://www.instagram.com/fabricaexplicada/" target="_blank" rel="noopener">@fabricaexplicada</a></p>
+    <p>© 2026 Fábrica Explicada</p>
+  </div>
+</footer>
+
+<div class="fixa" id="fixa" aria-hidden="true">
+  <div class="p"><strong>R$&nbsp;49,90</strong><span>acesso na hora</span></div>
+  <a class="btn" data-cta href="#comprar" tabindex="-1">Quero o pacote</a>
+</div>
+
+<script>
+// Link do checkout da Greenn. As UTMs da URL seguem junto.
+var CONFIG = { checkout: "https://payfast.greenn.com.br/214027?b_id_1=202349&b_offer_1=HjlV34&b_id_2=214028&b_offer_2=nOiqus&ob=nVweF87NXkKI", produto: "ia-na-manutencao", valor: 49.9 };
+(function () {
+  var qs = location.search || "";
+  var links = document.querySelectorAll("[data-cta]");
+  for (var i = 0; i < links.length; i++) {
+    if (CONFIG.checkout) {
+      links[i].href = CONFIG.checkout + (CONFIG.checkout.indexOf("?") > -1 ? qs.replace("?", "&") : qs);
+    }
+    links[i].addEventListener("click", function () {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: "inicio_checkout", produto: CONFIG.produto, valor: CONFIG.valor });
+    });
+  }
+  var fixa = document.getElementById("fixa");
+  var hero = document.querySelector(".hero .acoes");
+  var compra = document.getElementById("comprar");
+  if ("IntersectionObserver" in window && fixa && hero && compra) {
+    var heroVisivel = true, compraVisivel = false;
+    var atualiza = function () { fixa.classList.toggle("on", !heroVisivel && !compraVisivel); };
+    new IntersectionObserver(function (e) { heroVisivel = e[0].isIntersecting; atualiza(); }).observe(hero);
+    new IntersectionObserver(function (e) { compraVisivel = e[0].isIntersecting; atualiza(); }).observe(compra);
+  }
+})();
+</script>
+</body>
+</html>
